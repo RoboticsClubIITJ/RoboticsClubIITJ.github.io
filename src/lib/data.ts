@@ -265,8 +265,26 @@ export const coreTeam: TeamMember[] = [
     name: "Divyansh Gopalka",
     role: "Core Team",
     email: "b24me1025@iitj.ac.in",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/divyansh-gopalka-b321b623b/",
     github: "",
+    image: "",
+  },
+  {
+    id: 6,
+    name: "Deepanshi Jain",
+    role: "Core Team",
+    email: "b24me1022@iitj.ac.in",
+    linkedin: "https://www.linkedin.com/in/deepanshi-jain-6a3b58316/",
+    github: "",
+    image: "",
+  },
+  {
+    id: 7,
+    name: "Himkesh Tak",
+    role: "Core Team",
+    email: "b24es1022@iitj.ac.in",
+    linkedin: "https://www.linkedin.com/in/himkesh-tak/",
+    github: "https://github.com/Himkeshtak",
     image: "",
   }
 ];
