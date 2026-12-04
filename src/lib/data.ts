@@ -231,7 +231,7 @@ export const coreTeam: TeamMember[] = [
     email: "b24ee1004@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/anjaneya-damle/",
     github: "",
-    image: "",
+    image: "/profiles/Anjaneya.jpeg",
   },
   {
     id: 2,
