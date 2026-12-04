@@ -210,7 +210,7 @@ export const coordinators: TeamMember[] = [
     email: "b24cs1115@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/taksh-mehta-054893322/",
     github: "",
-    image: "",
+    image: "/profiles/Taksh.jpeg",
   },
   {
     id: 3,
@@ -240,7 +240,7 @@ export const coreTeam: TeamMember[] = [
     email: "b24ee1093@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/parv-dixit-095247311/",
     github: "https://github.com/parv2031",
-    image: "",
+    image: "/profiles/Parv_dixit.jpeg",
   },
   {
     id: 3,
@@ -249,7 +249,7 @@ export const coreTeam: TeamMember[] = [
     email: "b24ch1023@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/mohitdeharkar/",
     github: "https://github.com/forbiddenscholar",
-    image: "",
+    image: "/profiles/Mohit.png",
   },
   {
     id: 4,
@@ -258,7 +258,7 @@ export const coreTeam: TeamMember[] = [
     email: "b24cs1101@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/piyush-singh-bhati-5a074929a/",
     github: "https://github.com/Piyush2005-code",
-    image: "",
+    image: "/Piyush.png",
   },  
   {
     id: 5,
