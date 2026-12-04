@@ -286,6 +286,15 @@ export const coreTeam: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/himkesh-tak/",
     github: "https://github.com/Himkeshtak",
     image: "",
+  },
+  {
+    id: 8,
+    name: "Krish Jain",
+    role: "Core Team",
+    email: "b24ee1097@iitj.ac.in",
+    linkedin: "",
+    github: "",
+    image: ""
   }
 ];
 

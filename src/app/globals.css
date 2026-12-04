@@ -321,3 +321,32 @@ html {
 .animate-float {
   animation: float 3.5s ease-in-out infinite;
 }
+
+/* Team card hover/focus-within expansion */
+.team-card-handles {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.team-card:hover .team-card-handles,
+.team-card:focus-within .team-card-handles {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .team-card-handles {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card,
+  .team-card-handles,
+  .team-card img {
+    transition: none;
+  }
+}
