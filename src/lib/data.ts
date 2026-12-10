@@ -201,7 +201,7 @@ export const coordinators: TeamMember[] = [
     email: "b24mt1005@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/amay-shetty-859ba2325/",
     github: "",
-    image: "",
+    image: "/profiles/AMAY.jpeg",
   },
   {
     id: 2,
