@@ -68,72 +68,82 @@ export const whatWeDo = [
   },
 ];
 
-export const projects = [
+export interface Project {
+  id: number;
+  title: string;
+  summary: string;
+  status: "Ongoing" | "Completed";
+  domains: string[];
+  mentors: string[];
+  contributors: string[];
+  docsLink: string;
+  demoLink?: string;
+}
+
+export const projects: Project[] = [
   {
     id: 1,
     title: "Swarm Exploration and Autonomous Mapping using ROS2",
     summary: "The project aims to develop a simulation-based multi-robot exploration and mapping framework using ROS2.",
-    status: "Ongoing",
+    status: "Completed",
     domains: ["ROS"],
     mentors: ["Saigirish S"],
-    contributors: [],
-    docsLink: "#",
-    demoLink: "#",
+    contributors: ["Aditya Agarwal", "Bajrang", "Manan Jain", "Parth Bansal", "Rahul Shreevatsavan R V", "Shivansh Sahu"],
+    docsLink: "https://github.com/RoboticsClubIITJ/Autonomous-Swarm-Exploration",
+    demoLink: "https://drive.google.com/file/d/17-wGOdKjuQcJRdd-GCUNtt5XkCtPQphJ/view?usp=sharing",
   },
   {
     id: 2,
     title: "Not Rocket Science: Physical Visual Servoing based Missile Guidance Simulator",
     summary: "The project aims to develop a vision-based guidance platform capable of tracking a visual target and simulating autonomous interception using classical guidance algorithms.",
-    status: "Ongoing",
+    status: "Completed",
     domains: ["Computer Vision", "Control Systems"],
     mentors: ["Amay Shetty", "Anjaneya Damle"],
-    contributors: [],
-    docsLink: "#",
-    demoLink: "#",
+    contributors: ["Akshat Sarda", "Aman Sharma", "Palak Majethia", "Pranav Kuppa", "Saswat Rao"],
+    docsLink: "https://github.com/RoboticsClubIITJ/missileGNC",
+    demoLink: " ",
   },
   {
     id: 3,
     title: "Bob Ross without ROS: A 3-Link Robotic Arm for Painting",
     summary: "The project aims to design and develop a three-link (3 DoF) robotic painting manipulator capable of converting image contours into executable trajectories and accurately reproducing them on a 2D canvas.",
-    status: "Ongoing",
+    status: "Completed",
     domains: ["Computer Vision", "Mechanical Design and Manufacturing"],
     mentors: ["Anjaneya Damle", "Parv Dixit"],
-    contributors: [],
-    docsLink: "#",
-    demoLink: "#",
+    contributors: ["Divya Jangir", "Het Thakkar", "Janhavi Pawar", "Mudasir Baba", "Nayasha Goyal", "Ojas Patil", "Prachi Patil", "Samraddha Badaya", "Siddharth Lande"],
+    docsLink: "https://github.com/RoboticsClubIITJ/painting-arm",
+    demoLink: "https://drive.google.com/file/d/195XHLkWy5iVjdRQLi7VZiMxJ2RWG6nYR/view?usp=sharing",
   },
   {
     id: 4,
     title: "Drone Swarm: Trajectory Tracking and Multi-Drone Formation Control",
     summary: "The project aims to design and implement a multi-drone system where three nano drones can follow a desired trajectory and hold a formation relative to each other, with motion tracked by external sensors and commands sent over ROS.",
-    status: "Ongoing",
-    domains: ["ROS", "Control Systems", "Computer Vision"],
+    status: "Completed",
+    domains: ["Control Systems", "Computer Vision"],
     mentors: ["Krish Jain"],
     contributors: [],
     docsLink: "#",
-    demoLink: "#",
+    demoLink: "https://drive.google.com/file/d/1q_NkDvuzEiU21PGW2Qjm7ZJQqleYSb1O/view?usp=sharing",
   },
   {
     id: 5,
     title: "HAVEN: Hostile-Aware Verifiable Election Network",
     summary: "The project aims to achieve cryptographically secure leader election among a swarm of WSNs under suitable constraints, and implement the protocol on low-end embedded devices (collaborative project with DevLup Labs@IITJ).",
-    status: "Ongoing",
+    status: "Completed",
     domains: ["Embedded Systems", "Cryptography", "Communication Protocols"],
-    mentors: ["Taksh Mehta", "Brijesh Thakkar"],
-    contributors: [],
-    docsLink: "#",
-    demoLink: "#",
+    mentors: ["Taksh Mehta"],
+    contributors: ["Aishwarya Jain", "Akshat Sarda", "Arnav Agarwal", "Daksh Malviya", "Devavrat Khandekar", "Manan Jain", "Pranav Kuppa"],
+    docsLink: "https://github.com/devlup-labs/HAVEN",
   },
   {
     id: 6,
     title: "HiveMind: Multi-Agent Foraging with Emergent Discrete Communication under Partial Observability",
     summary: "This project aims to develop a multi-agent reinforcement learning framework to train partially observable robots to develop emergent communication for cooperative resource foraging (collaborative project with RAID@IITJ).",
-    status: "Ongoing",
+    status: "Completed",
     domains: ["Autonomous Systems", "Reinforcement Learning", "Physics-based Simulation"],
     mentors: ["Taksh Mehta", "Soham Wad"],
-    contributors: [],
-    docsLink: "#",
-    demoLink: "#",
+    contributors: ["Hariom Pawar", "Het Thakkar", "Karmanya Patil", "Shivansh Sahu", "Udayrajsinh Vala"],
+    docsLink: "https://github.com/SohamW101/HiveMind",
   },
   {
     id: 7,
@@ -144,7 +154,6 @@ export const projects = [
     mentors: ["Aaroh Kale", "Sambhav Jha", "Shubham Tamboli"],
     contributors: ["Amay Shetty", "Akshita Maheshwari", "Divyansh Gopalka", "Ishita Tyagi", "Piyush Singh Bhati", "Taksh Mehta"],
     docsLink: "https://drive.google.com/file/d/1FL8QvINLsDvrL0wH9TxOm_2ekblwgY-p/view?usp=drive_link",
-    demoLink: "#",
   },
   {
     id: 8,
@@ -200,7 +209,7 @@ export const coordinators: TeamMember[] = [
     role: "Overall Coordinator",
     email: "b24mt1005@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/amay-shetty-859ba2325/",
-    github: "",
+    github: "https://github.com/Divergent3156",
     image: "/profiles/AMAY.jpeg",
   },
   {
@@ -209,7 +218,7 @@ export const coordinators: TeamMember[] = [
     role: "Overall Coordinator",
     email: "b24cs1115@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/taksh-mehta-054893322/",
-    github: "",
+    github: "https://github.com/taksh2406",
     image: "/profiles/Taksh.jpeg",
   },
   {
@@ -218,7 +227,7 @@ export const coordinators: TeamMember[] = [
     role: "Overall Coordinator",
     email: "b24me1066@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/saigirish-s-329130335/",
-    github: "",
+    github: "https://github.com/Saigirish23",
     image: "",
   },
 ];
@@ -230,7 +239,7 @@ export const coreTeam: TeamMember[] = [
     role: "Core Team",
     email: "b24ee1004@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/anjaneya-damle/",
-    github: "",
+    github: "https://github.com/anjaneya-damle",
     image: "/profiles/Anjaneya.jpeg",
   },
   {
@@ -259,7 +268,7 @@ export const coreTeam: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/piyush-singh-bhati-5a074929a/",
     github: "https://github.com/Piyush2005-code",
     image: "/Piyush.png",
-  },  
+  },
   {
     id: 5,
     name: "Divyansh Gopalka",
@@ -293,7 +302,7 @@ export const coreTeam: TeamMember[] = [
     role: "Core Team",
     email: "b24ee1097@iitj.ac.in",
     linkedin: "",
-    github: "",
+    github: "https://github.com/Krish-Jain-IITJ",
     image: ""
   }
 ];

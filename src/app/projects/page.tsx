@@ -126,9 +126,11 @@ export default function ProjectsPage() {
                     <a href={project.docsLink} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass text-[10px] font-bold uppercase tracking-wider text-white/50 hover:text-white transition-colors">
                       <FileText className="w-3 h-3" /> Tech Docs
                     </a>
-                    <a href={project.demoLink} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass text-[10px] font-bold uppercase tracking-wider text-white/50 hover:text-white transition-colors">
-                      <Video className="w-3 h-3" /> Demo Video
-                    </a>
+                    {project.demoLink?.trim() && (
+                      <a href={project.demoLink.trim()} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass text-[10px] font-bold uppercase tracking-wider text-white/50 hover:text-white transition-colors">
+                        <Video className="w-3 h-3" /> Demo Video
+                      </a>
+                    )}
                   </div>
                 </motion.div>
               ))}

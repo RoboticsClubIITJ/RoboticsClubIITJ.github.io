@@ -110,7 +110,7 @@ export default function HomePage() {
               className="flex gap-10 mt-14 pt-8 border-t border-white/10"
             >
               {[
-                { val: '6+', label: 'Active Projects' },
+                { val: `${projects.length}+`, label: 'Projects' },
                 { val: '9+', label: 'Alumni' },
                 { val: '5', label: 'Research Domains' },
               ].map((stat) => (
