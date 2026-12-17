@@ -228,7 +228,7 @@ export const coordinators: TeamMember[] = [
     email: "b24me1066@iitj.ac.in",
     linkedin: "https://www.linkedin.com/in/saigirish-s-329130335/",
     github: "https://github.com/Saigirish23",
-    image: "",
+    image: "/profiles/Saigirish.jpeg",
   },
 ];
 
