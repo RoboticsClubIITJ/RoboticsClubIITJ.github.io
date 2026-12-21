@@ -78,6 +78,11 @@ export interface Project {
   contributors: string[];
   docsLink: string;
   demoLink?: string;
+  /**
+   * Optional images (up to 4; extras are ignored), e.g. ["/projects/my-project-1.jpg"] with files in
+   * public/projects/. 1 image fills the frame; 2, 3 or 4 are laid out as a collage automatically.
+   */
+  images?: string[];
 }
 
 export const projects: Project[] = [
@@ -90,6 +95,7 @@ export const projects: Project[] = [
     mentors: ["Aaroh Kale", "Sambhav Jha", "Shubham Tamboli"],
     contributors: ["Amay Shetty", "Akshita Maheshwari", "Divyansh Gopalka", "Ishita Tyagi", "Piyush Singh Bhati", "Taksh Mehta"],
     docsLink: "https://drive.google.com/file/d/1FL8QvINLsDvrL0wH9TxOm_2ekblwgY-p/view?usp=drive_link",
+    images: ["/projects/wing-drawing.png", "/projects/Wing_Side_view.jpeg", "/projects/pressure-contours.png", "/projects/cfd-simulation.png"],
   },
   {
     id: 2,
@@ -101,6 +107,7 @@ export const projects: Project[] = [
     contributors: ["Deepanshi Jain", "Himkesh Tak", "Parv Dixit", "Saigirish S", "Suraj Kumar", "Sweni Mehta"],
     docsLink: "#",
     demoLink: "#",
+    // images: ["/projects/Eternal.png"],
   },
   {
     id: 3,
@@ -145,6 +152,7 @@ export const projects: Project[] = [
     contributors: ["Divya Jangir", "Het Thakkar", "Janhavi Pawar", "Mudasir Baba", "Nayasha Goyal", "Ojas Patil", "Prachi Patil", "Samraddha Badaya", "Siddharth Lande"],
     docsLink: "https://github.com/RoboticsClubIITJ/painting-arm",
     demoLink: "https://drive.google.com/file/d/195XHLkWy5iVjdRQLi7VZiMxJ2RWG6nYR/view?usp=sharing",
+    images: ["/projects/BobROSS1.jpeg"],
   },
   {
     id: 7,
@@ -176,6 +184,7 @@ export const projects: Project[] = [
     mentors: ["Taksh Mehta", "Soham Wad"],
     contributors: ["Hariom Pawar", "Het Thakkar", "Karmanya Patil", "Shivansh Sahu", "Udayrajsinh Vala"],
     docsLink: "https://github.com/SohamW101/HiveMind",
+    images: []
   },
   {
     id: 10,
@@ -186,6 +195,7 @@ export const projects: Project[] = [
     mentors: ["Piyush Singh Bhati", "Saigirish S", "Taksh Mehta"],
     contributors: ["Akshat Sarda", "Akshat Sinha", "Het Thakkar", "Pranav Kuppa", "Shivansh Sahu"],
     docsLink: "https://drive.google.com/file/d/1t-jtIkt7vpdYckQJkFB0-TaT93-_J4RS/view?usp=sharing",
+    images: ["/projects/DHavvy.jpeg"],
   },
   {
     id: 11,
