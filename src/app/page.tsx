@@ -17,7 +17,7 @@ import {
 
 
 export default function HomePage() {
-  const featuredProjects = projects.slice(0, 3);
+  const featuredProjects = [...projects].sort((a, b) => b.id - a.id).slice(0, 3);
   
   const contentRef = useRef<HTMLDivElement>(null);
 

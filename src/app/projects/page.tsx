@@ -6,7 +6,8 @@ import { FileText, Video, Users, UserCheck, Filter } from 'lucide-react';
 type FilterType = 'All' | 'Ongoing' | 'Completed';
 export default function ProjectsPage() {
   const [filter, setFilter] = useState<FilterType>('All');
-  const filtered = filter === 'All' ? projects : projects.filter(p => p.status === filter);
+  const orderedProjects = [...projects].sort((a, b) => b.id - a.id);
+  const filtered = filter === 'All' ? orderedProjects : orderedProjects.filter(p => p.status === filter);
   const filters: FilterType[] = ['All', 'Ongoing', 'Completed'];
   return (
     <div className="relative min-h-screen pt-24 pb-24 overflow-x-hidden">
