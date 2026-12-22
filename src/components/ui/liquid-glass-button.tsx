@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 interface LiquidGlassButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'default' | 'cyan' | 'outline';
@@ -37,10 +38,11 @@ export function LiquidGlassButton({
     className
   );
   if (href) {
+    const external = href.startsWith('http');
     return (
-      <a href={href} className={baseClasses}>
+      <Link href={href} className={baseClasses} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
         {children}
-      </a>
+      </Link>
     );
   }
   return (

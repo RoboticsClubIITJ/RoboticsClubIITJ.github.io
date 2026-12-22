@@ -1,10 +1,11 @@
 'use client';
+import { MachineHeader } from '@/components/machines/MachineHeader';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Board } from '@/components/brand/Board';
 import { coordinators, coreTeam, mentors, facultyAdvisor, TeamMember } from '@/lib/data';
 import { Mail, User } from 'lucide-react';
 import { LiquidGlassButton } from '@/components/ui/liquid-glass-button';
-import Link from 'next/link';
 
 const GithubIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
@@ -40,14 +41,14 @@ const MemberCard = ({ member, index, highlight = false }: { member: TeamMember, 
       className="relative"
     >
       <article
-        className={`team-card group relative rounded-2xl border overflow-hidden backdrop-blur-md transition-all duration-300 ease-out motion-safe:hover:scale-[1.03] motion-safe:hover:-translate-y-1 motion-safe:focus-within:scale-[1.03] motion-safe:focus-within:-translate-y-1 hover:z-20 focus-within:z-20 ${
+        className={`team-card wired group rounded-2xl border backdrop-blur-md transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:focus-within:-translate-y-1 hover:z-20 focus-within:z-20 ${
           highlight
-            ? 'border-cyan-500/25 bg-gradient-to-b from-cyan-500/8 via-white/[0.04] to-white/[0.03] shadow-lg shadow-cyan-500/5 hover:border-cyan-400/50 hover:shadow-[0_20px_50px_rgba(34,211,238,0.14)]'
+            ? 'border-cyan-500/25 bg-gradient-to-b from-cyan-500/8 via-white/[0.04] to-white/[0.03] shadow-lg shadow-cyan-500/5 hover:border-cyan-400/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.55)]'
             : 'border-white/10 bg-white/[0.03] hover:border-cyan-500/35 hover:bg-white/[0.05] hover:shadow-[0_20px_50px_rgba(0,0,0,0.55)]'
         }`}
       >
         {/* Prominent Photo Area */}
-        <div className="relative w-full aspect-[4/3] overflow-hidden bg-gradient-to-br from-white/[0.06] to-white/[0.01]">
+        <div className="relative w-full aspect-[4/3] overflow-hidden rounded-t-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.01]">
           {hasPhoto ? (
             <img
               src={member.image}
@@ -56,27 +57,13 @@ const MemberCard = ({ member, index, highlight = false }: { member: TeamMember, 
               className="w-full h-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105"
             />
           ) : (
-            <div
-              className={`w-full h-full flex items-center justify-center relative grid-bg ${
-                highlight
-                  ? 'bg-gradient-to-br from-cyan-500/15 via-slate-900/60 to-violet-500/15'
-                  : 'bg-gradient-to-br from-slate-800/40 via-slate-900/70 to-black/60'
-              }`}
-            >
-              <div
-                className={`w-24 h-24 rounded-full border flex items-center justify-center transition-transform duration-500 ease-out motion-safe:group-hover:scale-105 ${
-                  highlight
-                    ? 'bg-gradient-to-br from-cyan-500/25 to-violet-500/25 border-cyan-400/30 text-cyan-300'
-                    : 'bg-white/[0.06] border-white/12 text-white/65'
-                }`}
-              >
-                {initials ? (
-                  <span className="text-2xl font-black tracking-wider">{initials}</span>
-                ) : (
-                  <User className="w-10 h-10" aria-hidden="true" />
-                )}
-              </div>
-            </div>
+            <Board seed={member.id * 31 + (member.name?.length ?? 0)}>
+              {initials ? (
+                <span className="text-2xl font-black tracking-wider">{initials}</span>
+              ) : (
+                <User className="w-8 h-8" aria-hidden="true" />
+              )}
+            </Board>
           )}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         </div>
@@ -84,7 +71,7 @@ const MemberCard = ({ member, index, highlight = false }: { member: TeamMember, 
         {/* Resting view: Name & Designation only; Hover/Focus expands to reveal all handles */}
         <div className="p-5 sm:p-6">
           <h3 className="text-white font-bold text-xl leading-tight truncate">
-            {member.name || <span className="text-white/25 italic">Name TBD</span>}
+            {member.name || <span className="text-white/65 italic">Name TBD</span>}
           </h3>
           <p className="text-cyan-400 text-xs font-semibold tracking-[0.18em] uppercase mt-1.5">
             {member.role}
@@ -140,28 +127,17 @@ const MemberCard = ({ member, index, highlight = false }: { member: TeamMember, 
 
 export default function TeamPage() {
   return (
-    <div className="relative min-h-screen pt-24 pb-24 overflow-x-hidden">
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-violet-500/5 rounded-full blur-[150px]" />
-      </div>
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="mb-16"
-        >
-          <span className="text-xs font-bold tracking-[0.25em] text-cyan-400 uppercase">TEAM DIRECTORY</span>
-          <h1 className="text-5xl md:text-6xl font-black text-white mt-3 mb-4">Meet the Team</h1>
-          <div className="w-16 h-0.5 bg-gradient-to-r from-cyan-500 to-transparent mb-6" />
-          <p className="text-white/50 text-lg max-w-2xl">
+    <div className="relative z-[2] pb-24">
+      <MachineHeader machine="swarm" count={coordinators.length + coreTeam.length + mentors.length} eyebrow="TEAM DIRECTORY" title="Meet the Team">
+        <p>
             The student coordinators, core technical team, and project mentors directing the club&apos;s research, engineering, and outreach.
           </p>
-        </motion.div>
+      </MachineHeader>
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Coordinators Section */}
         <div className="mb-20">
-          <h2 className="text-2xl font-bold text-white mb-8">Club Coordinators</h2>
+          <h2 className="text-3xl font-black text-white mb-8">Club Coordinators</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {coordinators.map((member, i) => (
               <MemberCard key={member.id} member={member} index={i} highlight={true} />
@@ -171,7 +147,7 @@ export default function TeamPage() {
 
         {/* Core Team Section */}
         <div className="mb-20">
-          <h2 className="text-2xl font-bold text-white mb-8">Core Team</h2>
+          <h2 className="text-3xl font-black text-white mb-8">Core Team</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {coreTeam.map((member, i) => (
               <MemberCard key={member.id} member={member} index={i} />
@@ -181,7 +157,7 @@ export default function TeamPage() {
 
         {/* Mentors Section */}
         <div className="mb-20">
-          <h2 className="text-2xl font-bold text-white mb-8">Mentors</h2>
+          <h2 className="text-3xl font-black text-white mb-8">Mentors</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {mentors.map((member, i) => (
               <MemberCard key={member.id} member={member} index={i} />
@@ -196,17 +172,17 @@ export default function TeamPage() {
           viewport={{ once: true }}
           className="mb-20"
         >
-          <span className="text-xs font-bold tracking-[0.25em] text-white/30 uppercase">FACULTY ADVISOR</span>
+          <span className="text-xs font-bold tracking-[0.25em] text-white/65 uppercase">FACULTY ADVISOR</span>
           <h2 className="text-3xl font-black text-white mt-2 mb-8">Faculty Advisor</h2>
           <div className="p-8 rounded-2xl border border-cyan-500/15 bg-cyan-500/5 backdrop-blur-sm max-w-md">
             <div className="flex items-center gap-5">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-500/30 to-violet-500/30 border border-cyan-500/20 flex items-center justify-center text-xl font-black text-white">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-500/30 to-cyan-500/30 border border-cyan-500/20 flex items-center justify-center text-xl font-black text-white">
                 BK
               </div>
               <div>
                 <h3 className="text-white font-black text-xl">{facultyAdvisor.name}</h3>
                 <p className="text-cyan-400 text-xs tracking-wider uppercase mt-1">{facultyAdvisor.department}</p>
-                <p className="text-white/40 text-sm mt-1">{facultyAdvisor.institution}</p>
+                <p className="text-white/60 text-sm mt-1">{facultyAdvisor.institution}</p>
               </div>
             </div>
           </div>
@@ -224,9 +200,7 @@ export default function TeamPage() {
           </p>
         </motion.div>
 
-        <Link href="/contact">
-          <LiquidGlassButton variant="cyan">Get in Touch</LiquidGlassButton>
-        </Link>
+        <LiquidGlassButton variant="cyan" href="/contact">Get in Touch</LiquidGlassButton>
       </div>
     </div>
   );

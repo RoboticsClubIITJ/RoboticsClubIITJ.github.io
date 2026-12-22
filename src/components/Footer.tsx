@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Bot, ExternalLink, MessageSquare } from 'lucide-react';
+import { ExternalLink, MessageSquare } from 'lucide-react';
+import { Logo } from '@/components/brand/Logo';
 import { siteConfig } from '@/lib/data';
 
 // Inline SVG icons for social platforms not in lucide-react
@@ -23,78 +24,73 @@ const InstagramIcon = () => (
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/8 bg-black/40 backdrop-blur-xl">
+    <footer className="relative z-[2] border-t border-white/8 bg-black/40 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4 group">
-              <div className="w-10 h-10 flex items-center justify-center group-hover:scale-105 transition-all duration-300">
-                <img src="/logo.png" alt="Robotics IITJ Logo" className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]" />
-              </div>
-              <div>
-                <div className="text-xs font-black tracking-[0.2em] text-white uppercase">ROBOTICS</div>
-                <div className="text-[10px] font-bold tracking-[0.3em] text-cyan-400 uppercase">IITJ</div>
-              </div>
+            <div className="mb-5 flex items-end gap-3">
+              <Logo className="h-12 w-auto" />
+              <span className="font-heading text-2xl font-bold leading-none tracking-[0.25em] text-cyan-400">IITJ</span>
             </div>
-            <p className="text-sm text-white/50 leading-relaxed max-w-sm">
+            <p className="text-sm text-white/65 leading-relaxed max-w-sm">
               {siteConfig.tagline}
             </p>
             <div className="flex items-center gap-3 mt-6">
-              <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-white transition-colors">
+              <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                className="w-11 h-11 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-white transition-colors">
                 <GithubIcon />
               </a>
-              <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-cyan-400 transition-colors">
+              <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                className="w-11 h-11 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-cyan-400 transition-colors">
                 <LinkedinIcon />
               </a>
-              <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-pink-400 transition-colors">
+              <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                className="w-11 h-11 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-cyan-400 transition-colors">
                 <InstagramIcon />
               </a>
-              <a href={siteConfig.socials.discord} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-indigo-400 transition-colors">
+              <a href={siteConfig.socials.discord} target="_blank" rel="noopener noreferrer" aria-label="Discord"
+                className="w-11 h-11 rounded-full liquid-glass flex items-center justify-center text-white/60 hover:text-cyan-400 transition-colors">
                 <MessageSquare className="w-4 h-4" />
               </a>
             </div>
           </div>
           {/* Quick Links */}
           <div>
-            <h4 className="text-xs font-bold tracking-[0.2em] text-white/40 uppercase mb-4">Quick Links</h4>
+            <h4 className="text-xs font-bold tracking-[0.2em] text-white/60 uppercase mb-4">Quick Links</h4>
             <ul className="space-y-2">
               {([['Home', '/'], ['About & Structure', '/about'], ['Projects Showcase', '/projects'], ['Meet the Team', '/team'], ['Alumni Network', '/alumni'], ['Join the Society', '/contact']] as [string, string][]).map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="text-sm text-white/50 hover:text-cyan-400 transition-colors">{label}</Link>
+                  <Link href={href} className="text-sm text-white/65 hover:text-cyan-400 transition-colors">{label}</Link>
                 </li>
               ))}
             </ul>
           </div>
           {/* Resources */}
           <div>
-            <h4 className="text-xs font-bold tracking-[0.2em] text-white/40 uppercase mb-4">Resources</h4>
+            <h4 className="text-xs font-bold tracking-[0.2em] text-white/60 uppercase mb-4">Resources</h4>
             <ul className="space-y-2">
               <li>
                 <a href={siteConfig.notionRepo} target="_blank" rel="noopener noreferrer"
-                  className="text-sm text-white/50 hover:text-cyan-400 transition-colors flex items-center gap-1">
+                  className="text-sm text-white/65 hover:text-cyan-400 transition-colors flex items-center gap-1">
                   Notion Knowledge Base <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
               <li>
                 <a href={siteConfig.socials.github} target="_blank" rel="noopener noreferrer"
-                  className="text-sm text-white/50 hover:text-cyan-400 transition-colors flex items-center gap-1">
+                  className="text-sm text-white/65 hover:text-cyan-400 transition-colors flex items-center gap-1">
                   Club GitHub Organization <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
               <li>
                 <a href={siteConfig.iitjSite} target="_blank" rel="noopener noreferrer"
-                  className="text-sm text-white/50 hover:text-cyan-400 transition-colors flex items-center gap-1">
+                  className="text-sm text-white/65 hover:text-cyan-400 transition-colors flex items-center gap-1">
                   IIT Jodhpur Site <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
               <li>
                 <Link href="/contact"
-                  className="text-sm text-white/50 hover:text-cyan-400 transition-colors">
+                  className="text-sm text-white/65 hover:text-cyan-400 transition-colors">
                   Get in Touch
                 </Link>
               </li>
@@ -102,12 +98,12 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 pt-8 border-t border-white/8">
-          <div className="pb-4 text-center sm:text-left text-[11px] font-mono tracking-wider text-white/40">
+          <div className="pb-4 text-center sm:text-left text-[11px] font-mono tracking-wider text-white/60">
             Created by <span className="text-cyan-400 font-semibold">Taksh Mehta</span> & <span className="text-cyan-400 font-semibold">Piyush Singh Bhati</span>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/5 pt-4">
-            <p className="text-xs text-white/30">© 2026 {siteConfig.name}. All Rights Reserved.</p>
-            <p className="text-xs text-white/20">Indian Institute of Technology Jodhpur</p>
+            <p className="text-xs text-white/55">© 2026 {siteConfig.name}. All Rights Reserved.</p>
+            <p className="text-xs text-white/55">Indian Institute of Technology Jodhpur</p>
           </div>
         </div>
       </div>

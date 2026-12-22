@@ -37,7 +37,8 @@ The site covers:
 | Language | TypeScript 5 |
 | Styling | Tailwind CSS 4 |
 | Animations | Framer Motion |
-| 3D Scene | Spline |
+| 3D | Spline (home robot), three.js (`src/components/machines/`, one live machine per page) |
+| Background | Circuit video with live routed traces on a canvas (`src/components/brand/LiveCircuit.tsx`) |
 | Blog engine | Markdown (`gray-matter` + `react-markdown` + `rehype-highlight`) |
 | Deployment | GitHub Pages via GitHub Actions |
 
@@ -51,8 +52,8 @@ The site covers:
 │   └── blogs/              # Blog posts as Markdown (.md) files
 ├── public/
 │   ├── blogs/              # Blog post assets (thumbnails, inline images)
-│   ├── logo.png            # Site favicon / tab icon
-│   ├── robosoc_logo.png    # Navbar logo
+│   ├── logo.png            # Old tab icon (the tab icon is now src/app/icon.svg)
+│   ├── robosoc_logo.png    # Old navbar logo (now drawn in brand/Logo.tsx)
 │   └── StartVideo.mp4      # Hero background video
 ├── src/
 │   ├── app/                # Next.js App Router pages
@@ -67,9 +68,13 @@ The site covers:
 │   ├── components/
 │   │   ├── Navbar.tsx
 │   │   ├── Footer.tsx
+│   │   ├── brand/          # Logo, opening, circuit background, boards
+│   │   ├── machines/       # 3D machines: models, stage, page header, "What We Do"
 │   │   └── ui/             # Reusable UI primitives (buttons, cards, spotlight…)
 │   └── lib/
 │       ├── blogs.ts        # Blog frontmatter parsing utilities
+│       ├── circuit.ts      # Routes the circuit traces
+│       ├── logo.ts         # Logo geometry and colors
 │       ├── data.ts         # Site-wide data: projects, team, alumni, config
 │       └── utils.ts        # Tailwind class helpers
 ├── next.config.ts
