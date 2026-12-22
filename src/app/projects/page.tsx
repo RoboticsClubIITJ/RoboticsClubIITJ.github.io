@@ -138,15 +138,15 @@ export default function ProjectsPage() {
       <Section ground="paper" gear={{ teeth: 8, at: 'right' }}>
         {/* Filter tabs */}
         <div className="mb-12 flex flex-wrap items-center gap-3">
-          <Filter className="size-5" aria-hidden="true" />
-          <div className="flex flex-wrap">
+          <Filter className="hidden size-5 sm:block" aria-hidden="true" />
+          <div className="flex">
             {filters.map((f, i) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
                 aria-pressed={filter === f}
                 className={cn(
-                  'relative min-h-12 border-2 border-black px-5 font-bold transition-colors focus-visible:z-10',
+                  'relative min-h-12 whitespace-nowrap border-2 border-black px-2.5 text-sm font-bold sm:px-5 sm:text-base transition-colors focus-visible:z-10',
                   i === 0 ? 'rounded-l-[16px] rounded-r-none' : '-ml-0.5 rounded-none',
                   filter === f ? 'bg-visor text-black' : 'bg-white hover:bg-eye',
                 )}
