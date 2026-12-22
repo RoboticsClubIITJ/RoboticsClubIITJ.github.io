@@ -184,7 +184,7 @@ export const projects: Project[] = [
     mentors: ["Taksh Mehta", "Soham Wad"],
     contributors: ["Hariom Pawar", "Het Thakkar", "Karmanya Patil", "Shivansh Sahu", "Udayrajsinh Vala"],
     docsLink: "https://github.com/SohamW101/HiveMind",
-    images: []
+    images: ["/projects/Hivemind-1.png"]
   },
   {
     id: 10,
