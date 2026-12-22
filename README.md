@@ -37,7 +37,7 @@ The site covers:
 | Language | TypeScript 5 |
 | Styling | Tailwind CSS 4 |
 | Animations | Framer Motion |
-| 3D | Spline (home robot), three.js (`src/components/machines/`, one live machine per page) |
+| 3D | Spline (home robot), three.js (`src/components/machines/`, one live machine on each page and one per field in "What We Do"; all share one graphics context, load after the first screen and only run while visible) |
 | Background | Circuit video with live routed traces on a canvas (`src/components/brand/LiveCircuit.tsx`) |
 | Blog engine | Markdown (`gray-matter` + `react-markdown` + `rehype-highlight`) |
 | Deployment | GitHub Pages via GitHub Actions |
@@ -72,6 +72,7 @@ The site covers:
 │   │   ├── machines/       # 3D machines: models, stage, page header, "What We Do"
 │   │   └── ui/             # Reusable UI primitives (buttons, cards, spotlight…)
 │   └── lib/
+│       ├── settled.ts      # Holds back work until the first screen is ready
 │       ├── blogs.ts        # Blog frontmatter parsing utilities
 │       ├── circuit.ts      # Routes the circuit traces
 │       ├── logo.ts         # Logo geometry and colors

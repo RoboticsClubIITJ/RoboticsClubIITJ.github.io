@@ -51,6 +51,8 @@ const MemberCard = ({ member, index, highlight = false }: { member: TeamMember, 
         <div className="relative w-full aspect-[4/3] overflow-hidden rounded-t-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.01]">
           {hasPhoto ? (
             <img
+              loading="lazy"
+              decoding="async"
               src={member.image}
               alt={member.name || 'Team Member'}
               onError={() => setImgError(true)}

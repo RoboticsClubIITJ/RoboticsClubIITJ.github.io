@@ -36,6 +36,8 @@ export default function BlogList({ blogs }: { blogs: BlogMeta[] }) {
                   {blog.thumbnail && (
                     <div className="relative w-full h-48 sm:h-56 overflow-hidden rounded-t-2xl bg-white/5 border-b border-white/8">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={blog.thumbnail}
                         alt={blog.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

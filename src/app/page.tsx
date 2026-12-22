@@ -97,7 +97,7 @@ export default function HomePage() {
                 >
                   <div className="h-44 overflow-hidden rounded-t-2xl border-b border-white/10">
                     {project.images?.[0]?.trim() ? (
-                      <img src={project.images[0]} alt="" className="h-full w-full object-cover" />
+                      <img src={project.images[0]} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     ) : (
                       <Board seed={project.id}><Cpu className="size-7" strokeWidth={1.25} aria-hidden="true" /></Board>
                     )}

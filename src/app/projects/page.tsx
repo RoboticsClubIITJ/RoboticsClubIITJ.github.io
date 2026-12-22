@@ -40,6 +40,8 @@ function ProjectThumbnail({ project, imageClassName = '' }: { project: Project; 
             className={`relative overflow-hidden bg-white/5 ${images.length === 3 && i === 0 ? 'row-span-2' : ''}`}
           >
             <img
+              loading="lazy"
+              decoding="async"
               src={src}
               alt={images.length === 1 ? project.title : `${project.title} (image ${i + 1} of ${images.length})`}
               className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}

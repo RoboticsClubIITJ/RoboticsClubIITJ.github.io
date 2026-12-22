@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { ease, type Machine } from './kit';
+import { bake, clamp, ease, type Machine } from './kit';
 import { models, type MachineName } from './models';
 
 const FOV = 30;
 const DISTANCE = 11;
+const VIEW_H = 2 * DISTANCE * Math.tan((FOV * Math.PI) / 360);
 
 /** A dark studio with a few strip lights, so the black gloss shows long clean highlights. */
 function studio(renderer: THREE.WebGLRenderer) {
@@ -26,20 +27,105 @@ function studio(renderer: THREE.WebGLRenderer) {
   return texture;
 }
 
-export type Stage = { show: (name: MachineName) => void; dispose: () => void };
+type Actor = { canvas: HTMLCanvasElement; paper: CanvasRenderingContext2D; scene: THREE.Scene; camera: THREE.PerspectiveCamera; w: number; h: number; visible: boolean; tick: (dt: number) => void; resize: () => void };
 
 /**
- * Runs one canvas. It only draws while it is on screen. On wide screens the machine stands on the
- * right, leaving the left for text; on narrow ones it is centred. `count` sets the size of the swarm.
+ * One graphics context draws every machine on the site and copies each picture into that machine's
+ * own canvas. Lights, materials and compiled shaders are shared, so a second machine costs little,
+ * and moving between pages does not start over. Only machines on screen are drawn, and the
+ * resolution steps down by itself when a computer cannot keep up.
  */
-export function createStage(canvas: HTMLCanvasElement, first: MachineName, { still, count }: { still: boolean; count?: number }): Stage {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+function createStudio() {
+  const surface = document.createElement('canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas: surface, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
-  const scene = new THREE.Scene();
+  renderer.toneMappingExposure = 1.05;
   const env = studio(renderer);
-  scene.environment = env;
-  const key = new THREE.DirectionalLight(0xffffff, 1.4);
+  const actors = new Set<Actor>();
+  let raf = 0, last = 0, W = 0, H = 0;
+  let sharp = (navigator.hardwareConcurrency || 8) <= 4 ? 1 : 1.5;
+  let slow = 0, seen = 0;
+
+  const ratio = () => Math.min(window.devicePixelRatio || 1, sharp);
+  const draw = (a: Actor) => {
+    if (!a.w || !a.h) return;
+    if (a.w > W || a.h > H) {
+      W = Math.max(W, a.w);
+      H = Math.max(H, a.h);
+      renderer.setSize(W, H, false);
+    }
+    renderer.setViewport(0, H - a.h, a.w, a.h); // top left corner of the surface
+    renderer.setScissor(0, H - a.h, a.w, a.h);
+    renderer.setScissorTest(true);
+    renderer.render(a.scene, a.camera);
+    a.paper.clearRect(0, 0, a.w, a.h);
+    a.paper.drawImage(surface, 0, 0, a.w, a.h, 0, 0, a.w, a.h);
+  };
+  const frame = (now: number) => {
+    const shown = [...actors].filter((a) => a.visible);
+    raf = shown.length ? requestAnimationFrame(frame) : 0;
+    const gap = now - last;
+    last = now;
+    const dt = Math.min(0.04, gap / 1000 || 0.016);
+    for (const a of shown) { a.tick(dt); draw(a); }
+    if (gap > 200) return; // the tab was away
+    seen++;
+    if (gap > 24) slow++;
+    if (seen >= 50) {
+      if (slow > 25 && sharp > 0.75) {
+        sharp = Math.min(sharp, window.devicePixelRatio || 1) * 0.8;
+        actors.forEach((a) => a.resize());
+      }
+      seen = slow = 0;
+    }
+  };
+  return {
+    env, actors, ratio, draw,
+    prepare: (a: Actor) => renderer.compileAsync(a.scene, a.camera),
+    wake() {
+      if (raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    },
+  };
+}
+let shared: ReturnType<typeof createStudio> | null = null;
+/** Sets up the graphics context ahead of the first machine, as a step of its own. */
+export const warmUp = () => { shared ??= createStudio(); };
+
+/** A soft dark pool under machines that stand on the floor. */
+function shadow(y: number) {
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.6, 5.6).rotateX(-Math.PI / 2),
+    new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      vertexShader: 'varying vec2 p; void main() { p = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'varying vec2 p; void main() { gl_FragColor = vec4(0.0, 0.0, 0.0, 0.75 * smoothstep(1.0, 0.1, length(p))); }',
+    }),
+  );
+  mesh.position.y = y;
+  mesh.renderOrder = -1;
+  return mesh;
+}
+const FLOOR: Partial<Record<MachineName, number>> = { arm: -2.2, quadruped: -1.9, dish: -2.1 };
+
+export type Stage = { dispose: () => void };
+export type StageOptions = {
+  still: boolean;
+  /** Size of the swarm. */
+  count?: number;
+  /** On wide screens, stand on the right and leave the left for text. */
+  aside?: boolean;
+  /** Called when the machine is ready to be seen. */
+  onReady: () => void;
+};
+
+/** Puts one machine on one canvas. */
+export function createStage(canvas: HTMLCanvasElement, name: MachineName, { still, count, aside, onReady }: StageOptions): Stage {
+  const studio = (shared ??= createStudio());
+  const scene = new THREE.Scene();
+  scene.environment = studio.env;
+  const key = new THREE.DirectionalLight(0xffffff, 2);
   key.position.set(-4, 6, 6);
   const rim = new THREE.DirectionalLight(0x59b6f0, 2.2);
   rim.position.set(5, 3, -5);
@@ -50,80 +136,61 @@ export function createStage(canvas: HTMLCanvasElement, first: MachineName, { sti
 
   const place = new THREE.Group();
   scene.add(place);
-  const built = new Map<MachineName, Machine & { holder: THREE.Group; up: number }>();
-  const get = (name: MachineName) => {
-    let machine = built.get(name);
-    if (!machine) {
-      const model = name === 'swarm' ? models.swarm(count) : models[name]();
-      const holder = new THREE.Group();
-      holder.add(model.root);
-      place.add(holder);
-      machine = { ...model, holder, up: 0 };
-      built.set(name, machine);
-    }
-    return machine;
-  };
-  let current = first;
-  get(first);
+  const machine: Machine = name === 'swarm' ? models.swarm(count) : models[name]();
+  bake(machine.root);
+  place.add(machine.root);
+  const floor = FLOOR[name];
+  if (floor !== undefined) place.add(shadow(floor));
 
-  let viewW = 1, viewH = 1, visible = false, raf = 0, last = 0, t = 0;
+  let viewW = 1, t = 0, kicked = false, ready = false, gone = false;
   let pointer: { x: number; y: number } | null = null;
-  let kicked = false;
   const aim = new THREE.Vector3(1.4, 0.8, 1.6);
 
-  const tick = (dt: number) => {
-    t += dt;
-    // With no cursor the machines follow a slow figure of eight.
-    let tx = Math.sin(t * 0.55) * 1.9, ty = 0.35 + Math.sin(t * 1.1) * 0.8;
-    if (pointer) {
-      tx = ((pointer.x * viewW) / 2 - place.position.x) / place.scale.x;
-      ty = ((pointer.y * viewH) / 2 - place.position.y) / place.scale.x;
-    }
-    aim.set(ease(aim.x, THREE.MathUtils.clamp(tx, -4, 4), 7, dt), ease(aim.y, THREE.MathUtils.clamp(ty, -2.4, 2.8), 7, dt), 1.6);
-    for (const [name, machine] of built) {
-      const on = name === current;
-      machine.up = ease(machine.up, on ? 1 : 0, on ? 4.5 : 7, dt);
-      machine.holder.visible = machine.up > 0.02;
-      if (!machine.holder.visible) continue;
-      machine.holder.scale.setScalar(0.55 + 0.45 * machine.up);
-      machine.holder.position.y = -(1 - machine.up) * viewH * 0.85;
-      machine.update({ t, dt, aim, kicked: kicked && on });
-    }
-    kicked = false;
+  const actor: Actor = {
+    canvas, scene, camera, paper: canvas.getContext('2d')!, w: 0, h: 0, visible: false,
+    tick(dt) {
+      t += dt;
+      // With no cursor the machines follow a slow figure of eight.
+      let tx = Math.sin(t * 0.55) * 1.9, ty = 0.35 + Math.sin(t * 1.1) * 0.8;
+      if (pointer) {
+        tx = ((pointer.x * viewW) / 2 - place.position.x) / place.scale.x;
+        ty = ((pointer.y * VIEW_H) / 2 - place.position.y) / place.scale.x;
+      }
+      aim.set(ease(aim.x, clamp(tx, -4, 4), 7, dt), ease(aim.y, clamp(ty, -2.4, 2.8), 7, dt), 1.6);
+      machine.update({ t, dt, aim, kicked });
+      kicked = false;
+    },
+    resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      actor.w = canvas.width = Math.round(w * studio.ratio());
+      actor.h = canvas.height = Math.round(h * studio.ratio());
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      viewW = VIEW_H * camera.aspect;
+      const wide = aside && w >= 1024;
+      place.position.x = wide ? Math.min(viewW * 0.25, 3.4) : 0;
+      place.scale.setScalar(Math.min(aside ? 1 : 1.12, viewW / (wide ? 9.2 : 5.4)));
+      if (ready) studio.draw(actor);
+    },
   };
-  const render = () => renderer.render(scene, camera);
-  /** Reduced motion: let the machine settle into a pose without showing it move. */
-  const pose = () => {
-    for (let i = 0; i < 150; i++) tick(1 / 50);
-    render();
-  };
-  const frame = (now: number) => {
-    raf = visible ? requestAnimationFrame(frame) : 0;
-    const dt = Math.min(0.04, (now - last) / 1000 || 0.016);
-    last = now;
-    tick(dt);
-    render();
-  };
+  actor.resize();
+  // Shaders compile in the background; the machine fades in once they are done, already in its pose.
+  studio.prepare(actor).catch(() => {}).then(() => {
+    if (gone) return;
+    for (let i = 0; i < (still ? 150 : 40); i++) actor.tick(1 / 50);
+    ready = true;
+    studio.draw(actor);
+    studio.actors.add(actor);
+    if (actor.visible) studio.wake();
+    onReady();
+  });
 
-  const resize = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    viewH = 2 * DISTANCE * Math.tan((FOV * Math.PI) / 360);
-    viewW = viewH * camera.aspect;
-    const wide = w >= 1024;
-    place.position.x = wide ? Math.min(viewW * 0.25, 3.4) : 0;
-    place.scale.setScalar(Math.min(1, viewW / (wide ? 9.2 : 5.4)));
-    if (still) pose();
-  };
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => actor.resize());
   ro.observe(canvas);
   const io = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible && !raf && !still) raf = requestAnimationFrame(frame);
+    actor.visible = entry.isIntersecting && !still;
+    if (actor.visible && ready) studio.wake();
   });
   io.observe(canvas);
 
@@ -134,12 +201,12 @@ export function createStage(canvas: HTMLCanvasElement, first: MachineName, { sti
     return { x, y, hit: Math.abs(x) <= 1 && Math.abs(y) <= 1 };
   };
   const onMove = (e: PointerEvent) => {
-    if (!visible || e.pointerType === 'touch') return;
+    if (!actor.visible || e.pointerType === 'touch') return;
     const p = inside(e);
     pointer = p.hit ? p : null;
   };
   const onDown = (e: PointerEvent) => {
-    if (visible && inside(e).hit) kicked = true;
+    if (actor.visible && inside(e).hit) kicked = true;
   };
   if (!still) {
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -147,21 +214,14 @@ export function createStage(canvas: HTMLCanvasElement, first: MachineName, { sti
   }
 
   return {
-    show(name) {
-      current = name;
-      get(name);
-      if (still) pose();
-    },
     dispose() {
-      cancelAnimationFrame(raf);
-      visible = false;
+      gone = true;
+      studio.actors.delete(actor);
       ro.disconnect();
       io.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       scene.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
-      env.dispose();
-      renderer.dispose();
     },
   };
 }
