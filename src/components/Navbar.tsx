@@ -2,7 +2,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Bot } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { Logo } from '@/components/brand/Logo';
 import { cn } from '@/lib/utils';
 import { navLinks } from '@/lib/data';
 export function Navbar() {
@@ -18,7 +19,7 @@ export function Navbar() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
-        scrolled
+        scrolled || mobileOpen
           ? 'backdrop-blur-2xl bg-black/60 border-b border-white/8'
           : 'bg-transparent'
       )}
@@ -26,17 +27,9 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-28 h-14 flex items-center justify-center group-hover:scale-105 transition-all duration-300">
-              <img
-                src="/robosoc_logo.png"
-                alt="Robotics IITJ Logo"
-                className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]"
-              />
-            </div>
-            <div className="leading-tight">
-              <div className="text-[25px] font-bold tracking-[0.3em] text-cyan-400 uppercase">IITJ</div>
-            </div>
+          <Link href="/" className="flex items-end gap-3">
+            <Logo className="nav-logo h-9 w-auto" />
+            <span className="font-heading text-xl font-bold leading-none tracking-[0.25em] text-cyan-400">IITJ</span>
           </Link>
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1">
@@ -47,7 +40,7 @@ export function Navbar() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 text-xs font-semibold tracking-wider text-white/60 hover:text-cyan-400 uppercase transition-colors duration-200"
+                  className="px-3 py-2 text-xs font-semibold tracking-wider text-white/70 hover:text-cyan-400 uppercase transition-colors duration-200"
                 >
                   {link.label}
                 </a>
@@ -59,7 +52,7 @@ export function Navbar() {
                     'px-3 py-2 text-xs font-semibold tracking-wider uppercase transition-all duration-200 rounded-lg',
                     pathname === link.href
                       ? 'text-cyan-400 bg-cyan-500/10'
-                      : 'text-white/60 hover:text-white hover:bg-white/5'
+                      : 'text-white/70 hover:text-white hover:bg-white/5'
                   )}
                 >
                   {link.label}
@@ -70,7 +63,9 @@ export function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden liquid-glass p-2 rounded-lg text-white/70"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            className="lg:hidden liquid-glass grid size-11 place-items-center rounded-lg text-white/80"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -88,7 +83,7 @@ export function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="px-4 py-3 text-sm font-semibold text-white/60 hover:text-cyan-400 uppercase tracking-wider transition-colors"
+                  className="px-4 py-3 text-sm font-semibold text-white/70 hover:text-cyan-400 uppercase tracking-wider transition-colors"
                 >
                   {link.label}
                 </a>
@@ -101,7 +96,7 @@ export function Navbar() {
                     'px-4 py-3 text-sm font-semibold uppercase tracking-wider rounded-lg transition-all',
                     pathname === link.href
                       ? 'text-cyan-400 bg-cyan-500/10'
-                      : 'text-white/60 hover:text-white hover:bg-white/5'
+                      : 'text-white/70 hover:text-white hover:bg-white/5'
                   )}
                 >
                   {link.label}

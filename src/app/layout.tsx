@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
+import { CircuitVideo } from "@/components/brand/CircuitVideo";
+import { LiveCircuit } from "@/components/brand/LiveCircuit";
+import { MotionPreference } from "@/components/brand/MotionPreference";
 import { Footer } from "@/components/Footer";
 
 const spaceGrotesk = Space_Grotesk({
@@ -26,9 +29,6 @@ export const metadata: Metadata = {
   title: "Robotics Club IIT Jodhpur",
   description:
     "Official website of the Robotics Club, IIT Jodhpur. Exploring the frontiers of autonomous and intelligent systems for a better world",
-  icons: {
-    icon: '/logo.png',
-  },
   keywords: [
     "IIT Jodhpur",
     "IITJ",
@@ -56,26 +56,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased min-h-screen bg-background text-foreground relative`}>
-        {/* Site-wide Background Video */}
-        <div className="fixed inset-0 z-0 pointer-events-none bg-black">
-          <video 
-            src="/StartVideo.mp4"
-            muted
-            playsInline
-            autoPlay
-            loop
-            preload="auto"
-            className="w-full h-full object-cover opacity-35"
-          />
-          {/* Corner vignette / gradient overlay to darken corners and edges */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,rgba(0,0,0,0.8)_100%)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-60" />
-        </div>
+        <CircuitVideo />
+        <LiveCircuit />
 
         {/* Content wrapper */}
-        <div className="relative z-10 min-h-screen flex flex-col">
+        <div className="relative min-h-screen flex flex-col">
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1"><MotionPreference>{children}</MotionPreference></main>
           <Footer />
         </div>
       </body>

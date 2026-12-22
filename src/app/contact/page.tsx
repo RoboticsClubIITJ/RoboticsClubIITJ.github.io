@@ -1,4 +1,5 @@
 'use client';
+import { MachineHeader } from '@/components/machines/MachineHeader';
 import { motion } from 'framer-motion';
 import { siteConfig } from '@/lib/data';
 import { Mail, MapPin, Copy, Check, MessageSquare } from 'lucide-react';
@@ -37,53 +38,36 @@ export default function ContactPage() {
       label: 'GitHub',
       handle: '@RoboticsClubIITJ',
       href: siteConfig.socials.github,
-      color: 'hover:border-white/30 hover:text-white',
     },
     {
       icon: <LinkedinIcon />,
       label: 'LinkedIn',
       handle: 'Robotics Club IIT Jodhpur',
       href: siteConfig.socials.linkedin,
-      color: 'hover:border-blue-500/40 hover:text-blue-400',
     },
     {
       icon: <InstagramIcon />,
       label: 'Instagram',
       handle: '@roboticsiitj',
       href: siteConfig.socials.instagram,
-      color: 'hover:border-pink-500/40 hover:text-pink-400',
     },
     {
       icon: <MessageSquare className="w-6 h-6" />,
       label: 'Discord',
       handle: 'Join our server',
       href: siteConfig.socials.discord,
-      color: 'hover:border-indigo-500/40 hover:text-indigo-400',
     },
   ];
 
   return (
-    <div className="relative min-h-screen pt-24 pb-24 overflow-x-hidden">
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/3 left-0 w-[400px] h-[400px] bg-violet-500/5 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="mb-16"
-        >
-          <span className="text-xs font-bold tracking-[0.25em] text-cyan-400 uppercase">CONNECT</span>
-          <h1 className="text-5xl md:text-6xl font-black text-white mt-3 mb-4">Contact &amp; Socials</h1>
-          <div className="w-16 h-0.5 bg-gradient-to-r from-cyan-500 to-transparent mb-6" />
-          <p className="text-white/50 text-lg max-w-2xl">
+    <div className="relative z-[2] pb-24">
+      <MachineHeader machine="dish" eyebrow="CONNECT" title="Contact & Socials">
+        <p>
             Have questions about our project work or want to collaborate? Connect with us through
             the channels below.
           </p>
-        </motion.div>
+      </MachineHeader>
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Email */}
@@ -91,13 +75,13 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="p-8 rounded-2xl border border-white/8 bg-white/3 backdrop-blur-sm"
+            className="p-6 sm:p-8 rounded-2xl border border-white/8 bg-black/45 backdrop-blur-sm"
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
                 <Mail className="w-5 h-5 text-cyan-400" />
               </div>
-              <span className="text-xs font-bold tracking-[0.2em] text-white/40 uppercase">EMAIL ADDRESS</span>
+              <span className="text-xs font-bold tracking-[0.2em] text-white/60 uppercase">EMAIL ADDRESS</span>
             </div>
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <a href={`mailto:${siteConfig.email}`} className="text-lg font-bold text-white hover:text-cyan-400 transition-colors break-all">
@@ -118,18 +102,18 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="p-8 rounded-2xl border border-white/8 bg-white/3 backdrop-blur-sm"
+            className="p-6 sm:p-8 rounded-2xl border border-white/8 bg-black/45 backdrop-blur-sm"
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
-                <MapPin className="w-5 h-5 text-violet-400" />
+              <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+                <MapPin className="w-5 h-5 text-cyan-400" />
               </div>
-              <span className="text-xs font-bold tracking-[0.2em] text-white/40 uppercase">PHYSICAL COORDINATES</span>
+              <span className="text-xs font-bold tracking-[0.2em] text-white/60 uppercase">PHYSICAL COORDINATES</span>
             </div>
             <div>
               <p className="text-white font-bold">{siteConfig.location.name}</p>
-              <p className="text-white/50 text-sm mt-1">{siteConfig.location.address}</p>
-              <p className="text-white/50 text-sm">{siteConfig.location.city}</p>
+              <p className="text-white/65 text-sm mt-1">{siteConfig.location.address}</p>
+              <p className="text-white/65 text-sm">{siteConfig.location.city}</p>
             </div>
           </motion.div>
         </div>
@@ -139,10 +123,10 @@ export default function ContactPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="p-8 rounded-2xl border border-white/8 bg-white/3 backdrop-blur-sm"
+          className="p-6 sm:p-8 rounded-2xl border border-white/8 bg-black/45 backdrop-blur-sm"
         >
           <div className="mb-8">
-            <span className="text-xs font-bold tracking-[0.2em] text-white/40 uppercase">CONNECTIVITY PORTS</span>
+            <span className="text-xs font-bold tracking-[0.2em] text-white/60 uppercase">CONNECTIVITY PORTS</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {socials.map((s) => (
@@ -151,14 +135,14 @@ export default function ContactPage() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex items-center gap-4 p-5 rounded-xl border border-white/8 bg-white/2 text-white/50 transition-all duration-300 ${s.color}`}
+                className={`wired group flex items-center gap-4 p-5 rounded-xl border border-white/8 bg-white/2 text-white/65 transition-all duration-300 hover:text-white`}
               >
                 <div className="w-10 h-10 rounded-xl liquid-glass flex items-center justify-center flex-shrink-0">
                   {s.icon}
                 </div>
                 <div>
                   <div className="font-bold text-sm">{s.label}</div>
-                  <div className="text-xs text-white/35 mt-0.5">{s.handle}</div>
+                  <div className="text-xs text-white/60 mt-0.5">{s.handle}</div>
                 </div>
               </a>
             ))}
