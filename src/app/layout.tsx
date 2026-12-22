@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Alfa_Slab_One, Atkinson_Hyperlegible_Next, Cutive_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Machine } from "@/components/brand/Machine";
 
-const spaceGrotesk = Space_Grotesk({
+// Thin typewriter letters, like the logo's "R o i c".
+const cutiveMono = Cutive_Mono({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
 });
 
-const inter = Inter({
+// Heavy slab letters, like the logo's "B t".
+const alfaSlab = Alfa_Slab_One({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-heavy",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -26,9 +31,6 @@ export const metadata: Metadata = {
   title: "Robotics Club IIT Jodhpur",
   description:
     "Official website of the Robotics Club, IIT Jodhpur. Exploring the frontiers of autonomous and intelligent systems for a better world",
-  icons: {
-    icon: '/logo.png',
-  },
   keywords: [
     "IIT Jodhpur",
     "IITJ",
@@ -54,26 +56,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased min-h-screen bg-background text-foreground relative`}>
-        {/* Site-wide Background Video */}
-        <div className="fixed inset-0 z-0 pointer-events-none bg-black">
-          <video 
-            src="/StartVideo.mp4"
-            muted
-            playsInline
-            autoPlay
-            loop
-            preload="auto"
-            className="w-full h-full object-cover opacity-35"
-          />
-          {/* Corner vignette / gradient overlay to darken corners and edges */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,rgba(0,0,0,0.8)_100%)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-60" />
-        </div>
-
-        {/* Content wrapper */}
-        <div className="relative z-10 min-h-screen flex flex-col">
+    <html lang="en" className={`${atkinson.variable} ${cutiveMono.variable} ${alfaSlab.variable}`}>
+      <body className="relative min-h-screen antialiased">
+        <Machine />
+        <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

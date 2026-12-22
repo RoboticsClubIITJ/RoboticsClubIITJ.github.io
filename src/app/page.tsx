@@ -1,263 +1,122 @@
-'use client';
-import { useRef } from 'react';
-import { SplineScene } from '@/components/ui/splite';
-import { Spotlight } from '@/components/ui/spotlight';
-import { Card } from '@/components/ui/card';
-import { LiquidGlassButton } from '@/components/ui/liquid-glass-button';
-import { projects, whatWeDo, siteConfig, domainColors } from '@/lib/data';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BookOpen,
-  ExternalLink,
-  ChevronDown,
-} from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
+import { projects, siteConfig, whatWeDo } from '@/lib/data';
+import { Logo, RobotShape } from '@/components/brand/Logo';
+import { Joint, Reveal, Section, SectionHeading, SlabButton } from '@/components/brand/ui';
+import { StatusBadge } from '@/components/StatusBadge';
+import { B_PATH } from '@/lib/logo';
 
-
+const k = (n: number) => ({ '--k': n }) as React.CSSProperties;
 
 export default function HomePage() {
   const featuredProjects = [...projects].sort((a, b) => b.id - a.id).slice(0, 3);
-  
-  const contentRef = useRef<HTMLDivElement>(null);
+  const stats = [
+    { val: `${projects.length}+`, label: 'Projects' },
+    { val: '9+', label: 'Alumni' },
+    { val: '5', label: 'Research Domains' },
+  ];
 
   return (
     <>
-      <div className="relative min-h-screen overflow-x-hidden z-10">
-
-      {/* ─── HERO SECTION — Full-bleed Spline background ─── */}
-      <section className="relative min-h-screen overflow-hidden bg-black z-10">
-
-        {/* Full-bleed Spline 3D scene as background */}
-        <motion.div
-          initial={{ x: 0 }}
-          animate={{ x: "15%" }}
-          transition={{ delay: 3.5, duration: 2.5, ease: "easeInOut" }}
-          className="absolute inset-y-0 -inset-x-[20%] w-[140%] z-0"
-        >
-          <SplineScene
-            scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-            className="w-full h-full"
-          />
-        </motion.div>
-
-        {/* Gradient overlays for text readability */}
-        {/* Strong left darkening — text lives on the left */}
-        <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-black/90 via-black/55 to-transparent" />
-        {/* Top navbar fade */}
-        <div className="absolute top-0 inset-x-0 h-32 z-10 pointer-events-none bg-gradient-to-b from-black/70 to-transparent" />
-        {/* Bottom fade into next section - fades to transparent so the fixed video reveals underneath */}
-        <div className="absolute bottom-0 inset-x-0 h-52 z-10 pointer-events-none bg-gradient-to-t from-transparent via-black/80 to-transparent" />
-        {/* Subtle grid pattern overlay */}
-        <div className="absolute inset-0 z-10 pointer-events-none grid-bg opacity-20" />
-
-        {/* Spotlight effect spanning the whole hero */}
-        <Card className="absolute inset-0 z-10 bg-transparent border-0 rounded-none pointer-events-none overflow-hidden">
-          <Spotlight size={700} springOptions={{ bounce: 0 }} />
-        </Card>
-
-        {/* Text content floating over the background */}
-        <div className="relative z-20 min-h-screen flex flex-col justify-center px-6 sm:px-10 lg:px-20 pt-24 pb-24 pointer-events-none">
-          <div className="max-w-2xl">
-
-
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[0.9] mb-8"
-            >
-              <span className="text-white">BUILDING</span>
+      {/* ─── OPENING ─── */}
+      <section data-ground="paper" className="relative flex min-h-svh flex-col overflow-hidden px-6 pb-14 pt-[96px] sm:px-8 md:pb-28">
+        <span data-gear={8} aria-hidden="true" className="pointer-events-none absolute bottom-0 left-[46%] hidden size-48 translate-y-1/2 md:block" />
+        <div className="relative z-[2] mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-9 md:gap-10">
+          <Logo intro className="mx-auto w-full max-w-[min(100%,calc(40svh*3.18))]" />
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+            <h1 className="display hero-in text-[clamp(2.3rem,min(4.6vw,7svh),4rem)] whitespace-nowrap">
+              BUILDING
               <br />
-              <span className="text-white">THE FUTURE</span>
+              THE FUTURE
               <br />
-              <span className="gradient-text text-glow-cyan">OF AUTONOMY</span>
-            </motion.h1>
-
-            {/* Subtext */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-white/60 text-base md:text-lg leading-relaxed mb-10 max-w-md"
-            >
-              A community of student engineers, developers, and researchers at IIT Jodhpur
-              building high-performance robots across domains and use-cases.
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
-              className="flex flex-wrap gap-4 pointer-events-auto"
-            >
-              <LiquidGlassButton variant="cyan" size="lg" href="/projects">
-                EXPLORE PROJECTS
-                <ArrowRight className="w-4 h-4" />
-              </LiquidGlassButton>
-              <LiquidGlassButton variant="default" size="lg" href="/team">
-                MEET THE TEAM
-              </LiquidGlassButton>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.65 }}
-              className="flex gap-10 mt-14 pt-8 border-t border-white/10"
-            >
-              {[
-                { val: `${projects.length}+`, label: 'Projects' },
-                { val: '9+', label: 'Alumni' },
-                { val: '5', label: 'Research Domains' },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <div className="text-2xl font-black text-cyan-400">{stat.val}</div>
-                  <div className="text-xs text-white/40 tracking-wider uppercase mt-0.5">{stat.label}</div>
-                </div>
-              ))}
-            </motion.div>
+              OF <b>AUTONOMY</b>
+            </h1>
+            <div>
+              <p className="hero-in max-w-lg text-lg leading-relaxed text-[var(--soft)]" style={k(1)}>
+                A community of student engineers, developers, and researchers at IIT Jodhpur
+                building high-performance robots across domains and use-cases.
+              </p>
+              <div className="hero-in mt-7 flex flex-wrap gap-x-3 gap-y-4" style={k(2)}>
+                <SlabButton href="/projects" icon={<ArrowRight className="size-5" />}>EXPLORE PROJECTS</SlabButton>
+                <SlabButton href="/team" variant="line">MEET THE TEAM</SlabButton>
+              </div>
+            </div>
           </div>
+          <dl className="hero-in flex flex-wrap gap-x-12 gap-y-4" style={k(3)}>
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex items-baseline gap-2.5">
+                <dd className="heavy order-first text-3xl">{stat.val}</dd>
+                <dt>{stat.label}</dt>
+              </div>
+            ))}
+            <div className="hero-in ml-auto hidden items-center gap-1.5 self-center md:flex" style={k(4)}>
+              Scroll <ChevronDown className="size-4" />
+            </div>
+          </dl>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-white/30 animate-float pointer-events-none"
-        >
-          <span className="text-[10px] tracking-widest uppercase">Scroll</span>
-          <ChevronDown className="w-4 h-4" />
-        </motion.div>
       </section>
-
-      {/* ─── SCROLL CONTENT WRAPPER ─── */}
-      <div ref={contentRef} className="relative">
-        
-        {/* Seamless blend from the black hero section into the transparent video background */}
-        <div className="absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-black to-transparent pointer-events-none z-0" />
 
       {/* ─── WHAT WE DO ─── */}
-      <section className="relative py-28 px-4 sm:px-6 z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-16 text-center">
-            <span className="text-xs font-bold tracking-[0.25em] text-slate-400 uppercase">CAPABILITIES</span>
-            <h2 className="text-4xl md:text-5xl font-black text-white mt-3">What We Do</h2>
-            <div className="w-16 h-0.5 bg-gradient-to-r from-transparent via-slate-500/50 to-transparent mx-auto mt-4" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {whatWeDo.map((pillar, i) => (
-              <motion.div
-                key={pillar.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <div
-                  className="group relative p-6 rounded-2xl border border-white/8 bg-white/3 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-500/25"
-                >
-                  <h3 className="text-white font-bold text-lg mb-2">{pillar.title}</h3>
-                  <p className="text-white/45 text-sm leading-relaxed">{pillar.description}</p>
-                </div>
-              </motion.div>
-            ))}
+      <Section ground="ink" gear={{ teeth: 8, at: 'right' }}>
+        <SectionHeading eyebrow="CAPABILITIES">What We <b>Do</b></SectionHeading>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {whatWeDo.map((pillar, i) => (
+            <Reveal key={pillar.id} index={i % 3}>
+              <div className="slab h-full p-7">
+                <h3 className="mb-3 text-xl font-bold leading-snug">{pillar.title}</h3>
+                <p className="leading-relaxed text-[var(--slab-soft)]">{pillar.description}</p>
+              </div>
+            </Reveal>
+          ))}
+          <div aria-hidden="true" className="hidden place-items-center md:grid">
+            <span data-gear={12} className="block size-56" />
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* ─── FEATURED PROJECTS ─── */}
-      <section className="relative py-28 px-4 sm:px-6 border-t border-white/5">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-end justify-between mb-16">
-            <div>
-              <span className="text-xs font-bold tracking-[0.25em] text-cyan-400 uppercase">FEATURED WORK</span>
-              <h2 className="text-4xl md:text-5xl font-black text-white mt-3">Flagship Projects</h2>
-            </div>
-            <Link href="/projects">
-              <LiquidGlassButton variant="default" size="sm">
-                View All <ArrowRight className="w-3 h-3" />
-              </LiquidGlassButton>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredProjects.map((project, i) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group relative p-6 rounded-2xl border border-white/8 bg-white/3 backdrop-blur-sm hover:border-cyan-500/25 transition-all duration-300 hover:-translate-y-1"
-              >
-                {/* Status */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    {project.status}
-                  </span>
-                </div>
-                <h3 className="text-white font-bold text-base mb-3 leading-snug group-hover:text-cyan-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-white/45 text-sm leading-relaxed mb-4 line-clamp-3">{project.summary}</p>
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.domains.map((d) => (
-                    <span key={d} className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${domainColors[d] ?? 'bg-white/5 text-white/50 border-white/10'}`}>
-                      {d}
-                    </span>
-                  ))}
-                </div>
-                <Link href="/projects" className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400/70 hover:text-cyan-400 transition-colors">
-                  View Details <ArrowRight className="w-3 h-3" />
-                </Link>
-              </motion.div>
-            ))}
-          </div>
+      <Section ground="visor" gear={{ teeth: 12, at: 'left' }}>
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading eyebrow="FEATURED WORK" className="mb-0">Flagship <b>Projects</b></SectionHeading>
+          <SlabButton href="/projects" icon={<ArrowRight className="size-5" />}>View All</SlabButton>
         </div>
-      </section>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {featuredProjects.map((project, i) => (
+            <Reveal key={project.id} index={i}>
+              <Link href="/projects" className="slab flex h-full flex-col overflow-hidden rounded-l-[28px] rounded-r-none p-7 pb-9">
+                <StatusBadge status={project.status} />
+                <h3 className="mb-3 mt-5 text-lg font-bold leading-snug">{project.title}</h3>
+                <p className="mb-5 line-clamp-3 leading-relaxed text-[var(--slab-soft)]">{project.summary}</p>
+                <div className="mb-8 flex flex-wrap gap-1.5">
+                  {project.domains.map((d) => <span key={d} className="chip">{d}</span>)}
+                </div>
+                <span className="mt-auto pr-16 font-bold">View Details</span>
+                <Joint size={104} className="-bottom-5 -right-5"><ArrowRight className="size-6" /></Joint>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
 
       {/* ─── NOTION KNOWLEDGE BASE BANNER ─── */}
-      <section className="relative py-28 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative p-10 md:p-16 rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 via-black/40 to-violet-500/5 backdrop-blur-xl overflow-hidden text-center"
-          >
-            {/* Decorative glows */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-cyan-500/8 rounded-full blur-[80px] pointer-events-none" />
-
-            <div className="relative z-10">
-              <BookOpen className="w-12 h-12 text-cyan-400 mx-auto mb-6 animate-float" />
-              <h2 className="text-3xl md:text-4xl font-black text-white mb-4">
-                Want To Learn Robotics?
-              </h2>
-              <p className="text-white/55 text-base leading-relaxed max-w-2xl mx-auto mb-8">
-                For the curious and the passionate, there is no end to learning. We here at the
-                Robotics Society believe in learning and exploring as much as we can, and
-                disseminating it further. Access the repository to find all the cumulative
-                knowledge our society has accumulated over the years.
-              </p>
-              <a href={siteConfig.notionRepo} target="_blank" rel="noopener noreferrer">
-                <LiquidGlassButton variant="cyan" size="lg">
-                  ACCESS NOTION REPO
-                  <ExternalLink className="w-4 h-4" />
-                </LiquidGlassButton>
-              </a>
-            </div>
-          </motion.div>
+      <Section ground="eye" gear={{ teeth: 8, at: 'right' }}>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-20">
+          <svg viewBox="90.9 97.3 63.1 86" aria-hidden="true" className="h-44 w-auto justify-self-start sm:h-56 lg:h-auto lg:w-full">
+            <path d={B_PATH} />
+            <RobotShape />
+          </svg>
+          <div>
+            <SectionHeading className="mb-6">Want To Learn <b>Robotics?</b></SectionHeading>
+            <p className="mb-9 max-w-2xl text-lg leading-relaxed text-[var(--soft)]">
+              For the curious and the passionate, there is no end to learning. We here at the
+              Robotics Society believe in learning and exploring as much as we can, and
+              disseminating it further. Access the repository to find all the cumulative
+              knowledge our society has accumulated over the years.
+            </p>
+            <SlabButton href={siteConfig.notionRepo} icon={<ExternalLink className="size-5" />}>ACCESS NOTION REPO</SlabButton>
+          </div>
         </div>
-      </section>
-      
-      </div>
-    </div>
+      </Section>
     </>
   );
 }

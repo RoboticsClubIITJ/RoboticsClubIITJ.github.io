@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/robosoc_logo.png" alt="Robotics Club IITJ Logo" width="120" />
+<img src="public/logo.svg" alt="Robotics Club IITJ Logo" width="240" />
 
 # Robotics Club — IIT Jodhpur
 
@@ -37,7 +37,7 @@ The site covers:
 | Language | TypeScript 5 |
 | Styling | Tailwind CSS 4 |
 | Animations | Framer Motion |
-| 3D Scene | Spline |
+| Background | Canvas gear train drawn from the logo (`src/components/brand/Machine.tsx`) |
 | Blog engine | Markdown (`gray-matter` + `react-markdown` + `rehype-highlight`) |
 | Deployment | GitHub Pages via GitHub Actions |
 
@@ -51,9 +51,7 @@ The site covers:
 │   └── blogs/              # Blog posts as Markdown (.md) files
 ├── public/
 │   ├── blogs/              # Blog post assets (thumbnails, inline images)
-│   ├── logo.png            # Site favicon / tab icon
-│   ├── robosoc_logo.png    # Navbar logo
-│   └── StartVideo.mp4      # Hero background video
+│   └── logo.svg            # Vector logo
 ├── src/
 │   ├── app/                # Next.js App Router pages
 │   │   ├── blogs/          # Blog listing + individual post renderer
@@ -62,14 +60,17 @@ The site covers:
 │   │   ├── alumni/         # Alumni page
 │   │   ├── about/          # About page
 │   │   ├── contact/        # Contact / Join Us page
-│   │   ├── layout.tsx      # Root layout (navbar, footer, background video)
-│   │   └── page.tsx        # Home page (hero, updates marquee, projects preview)
+│   │   ├── layout.tsx      # Root layout (navbar, footer, gear background)
+│   │   └── page.tsx        # Home page (logo opening, projects preview)
 │   ├── components/
 │   │   ├── Navbar.tsx
 │   │   ├── Footer.tsx
-│   │   └── ui/             # Reusable UI primitives (buttons, cards, spotlight…)
+│   │   ├── brand/          # Logo, gear background, sections, buttons
+│   │   └── ui/             # shadcn primitives
 │   └── lib/
 │       ├── blogs.ts        # Blog frontmatter parsing utilities
+│       ├── logo.ts         # Logo geometry and colors, the source of every gear and slab
+│       ├── machine.ts      # Shared motion state: scroll, cursor, clicks
 │       ├── data.ts         # Site-wide data: projects, team, alumni, config
 │       └── utils.ts        # Tailwind class helpers
 ├── next.config.ts
