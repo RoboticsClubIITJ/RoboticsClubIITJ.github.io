@@ -305,7 +305,7 @@ export const projects: Project[] = [
     program: "winrar-2027",
     title: "Phantom Drive (Robotics Society × DevlUp Labs)",
     status: "Upcoming",
-    projectDocLink: "https://drive.google.com/file/d/1VF2-muAkwOdYRc5_giuKEGOzD8waFIaC/view?usp=drive_link",
+    projectDocLink: "https://drive.google.com/file/d/1SE2DP8QFeYu-FWdgHQ3hahYhoNmXwl4a/view?usp=sharing",
   },
 ];
 
