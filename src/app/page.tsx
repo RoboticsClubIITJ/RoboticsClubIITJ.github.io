@@ -11,7 +11,8 @@ import { ArrowRight, BookOpen, ChevronDown, Cpu, ExternalLink } from 'lucide-rea
 const k = (n: number) => ({ '--k': n }) as React.CSSProperties;
 
 export default function HomePage() {
-  const featuredProjects = [...projects].sort((a, b) => b.id - a.id).slice(0, 3);
+  const activeAndCompletedProjects = projects.filter((p) => p.status !== 'Upcoming');
+  const featuredProjects = [...activeAndCompletedProjects].sort((a, b) => b.id - a.id).slice(0, 3);
 
   return (
     <>
@@ -50,7 +51,7 @@ export default function HomePage() {
             </div>
             <dl className="hero-in mt-12 flex gap-8 border-t border-white/10 pt-8 sm:gap-10" style={k(3)}>
               {[
-                { val: `${projects.length}+`, label: 'Projects' },
+                { val: `${activeAndCompletedProjects.length}+`, label: 'Projects' },
                 { val: '9+', label: 'Alumni' },
                 { val: '5', label: 'Research Domains' },
               ].map((stat) => (
@@ -109,7 +110,7 @@ export default function HomePage() {
                     <h3 className="mb-3 text-lg font-bold leading-snug text-white">{project.title}</h3>
                     <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-white/65">{project.summary}</p>
                     <div className="mb-5 flex flex-wrap gap-1.5">
-                      {project.domains.map((d) => (
+                      {(project.domains ?? []).map((d) => (
                         <span key={d} className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-white/70">{d}</span>
                       ))}
                     </div>

@@ -68,15 +68,50 @@ export const whatWeDo = [
   },
 ];
 
+// Shared Google Form URL & Umbrella Programs for Club Projects
+export const upcomingProjectsApplyUrl = "https://forms.gle/GoiKtNdcrfoPyWDH6";
+
+export interface ProjectUmbrella {
+  key: string;
+  title: string;
+  subtitle?: string;
+  showApplyButton?: boolean;
+}
+
+// Ordered oldest -> newest; displayed newest -> oldest on /projects
+export const projectUmbrellas: ProjectUmbrella[] = [
+  {
+    key: "inter-iit-14",
+    title: "Inter-IIT Tech Meet 14.0",
+  },
+  {
+    key: "spark-2026",
+    title: "SPARK 2026",
+    subtitle: "Summer Projects for Advanced Robotics and Kinematics",
+  },
+  {
+    key: "inter-iit-15",
+    title: "Inter-IIT Tech Meet 15.0",
+  },
+  {
+    key: "winrar-2027",
+    title: "WinRAR - 2027",
+    subtitle: "Winter of Robotics and Automation with RoboSoc",
+    showApplyButton: true,
+  },
+];
+
 export interface Project {
   id: number;
   title: string;
-  summary: string;
-  status: "Ongoing" | "Completed";
-  domains: string[];
-  mentors: string[];
-  contributors: string[];
-  docsLink: string;
+  summary?: string;
+  status: "Upcoming" | "Ongoing" | "Completed";
+  program?: string;
+  domains?: string[];
+  mentors?: string[];
+  contributors?: string[];
+  docsLink?: string;
+  projectDocLink?: string;
   demoLink?: string;
   /**
    * Optional images (up to 4; extras are ignored), e.g. ["/projects/my-project-1.jpg"] with files in
@@ -88,6 +123,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 1,
+    program: "inter-iit-14",
     title: "Powered Lift Wing Design : LAT Aerospace (HP), Inter-IIT Tech Meet 14.0",
     summary: "This project was done as part of the problem statement provided by LAT Aerospace at the Inter-IIT Tech Meet 14.0. The project involved mechanical design(CAD), structural and aerodynamic analysis (through CFD simulations), mathematical modelling and optimization of a novel wing and thrust device for ultra high-lift STOL aircraft for civil aviation.",
     status: "Completed",
@@ -99,6 +135,7 @@ export const projects: Project[] = [
   },
   {
     id: 2,
+    program: "inter-iit-14",
     title: "Autonomous Rover for Warehouse Rack Inventory Management : Eternal Robotics (MP), Inter-IIT Tech Meet 14.0",
     summary: "This project was done as part of the problem statement provided by Eternal Robotics at the Inter-IIT Tech Meet 14.0. The project involved development of a comprehensive autonomous mobile robot system capable of navigating warehouse environments and performing vertical scanning operations on storage racks, while capturing high-resolution visual data and storing it for real-time analysis and management",
     status: "Completed",
@@ -111,6 +148,7 @@ export const projects: Project[] = [
   },
   {
     id: 3,
+    program: "inter-iit-14",
     title: "Control System for Drone Stabilization and Precision Motion : Drona Aviation (LP), Inter-IIT Tech Meet 14.0",
     summary: "This project was done as part of the problem statement provided by Drona Aviation at the Inter-IIT Tech Meet 14.0. The project involved development of a complete, on-board stabilization and precise-motion system running entirely within the MagisV2 flight control firmware for the provided Pluto drone",
     status: "Completed",
@@ -122,6 +160,7 @@ export const projects: Project[] = [
   },
   {
     id: 4,
+    program: "spark-2026",
     title: "Swarm Exploration and Autonomous Mapping using ROS2",
     summary: "The project aims to develop a simulation-based multi-robot exploration and mapping framework using ROS2.",
     status: "Completed",
@@ -133,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     id: 5,
+    program: "spark-2026",
     title: "Not Rocket Science: Physical Visual Servoing based Missile Guidance Simulator",
     summary: "The project aims to develop a vision-based guidance platform capable of tracking a visual target and simulating autonomous interception using classical guidance algorithms.",
     status: "Completed",
@@ -144,6 +184,7 @@ export const projects: Project[] = [
   },
   {
     id: 6,
+    program: "spark-2026",
     title: "Bob Ross without ROS: A 3-Link Robotic Arm for Painting",
     summary: "The project aims to design and develop a three-link (3 DoF) robotic painting manipulator capable of converting image contours into executable trajectories and accurately reproducing them on a 2D canvas.",
     status: "Completed",
@@ -156,6 +197,7 @@ export const projects: Project[] = [
   },
   {
     id: 7,
+    program: "spark-2026",
     title: "Drone Swarm: Trajectory Tracking and Multi-Drone Formation Control",
     summary: "The project aims to design and implement a multi-drone system where three nano drones can follow a desired trajectory and hold a formation relative to each other, with motion tracked by external sensors and commands sent over ROS.",
     status: "Completed",
@@ -167,6 +209,7 @@ export const projects: Project[] = [
   },
   {
     id: 8,
+    program: "spark-2026",
     title: "HAVEN: Hostile-Aware Verifiable Election Network",
     summary: "The project aims to achieve cryptographically secure leader election among a swarm of WSNs under suitable constraints, and implement the protocol on low-end embedded devices (collaborative project with DevLup Labs@IITJ).",
     status: "Completed",
@@ -177,6 +220,7 @@ export const projects: Project[] = [
   },
   {
     id: 9,
+    program: "spark-2026",
     title: "HiveMind: Multi-Agent Foraging with Emergent Discrete Communication under Partial Observability",
     summary: "This project aims to develop a multi-agent reinforcement learning framework to train partially observable robots to develop emergent communication for cooperative resource foraging (collaborative project with RAID@IITJ).",
     status: "Completed",
@@ -188,6 +232,7 @@ export const projects: Project[] = [
   },
   {
     id: 10,
+    program: "inter-iit-15",
     title: "High-speed Locomotion Policy for Wheeled Quadruped: xTerra Robotics (MP), Inter-IIT Tech Meet 15.0",
     summary: "This project was done as part of the problem statement provided by xTerra Robotics at the Inter-IIT Tech Meet 15.0. The project involved development of a robust, high-speed locomotion policy using reinforcement learning, trained in simulation and deployed on physical hardware to navigate dynamic environments with improved stability,agility and mobility.",
     status: "Completed",
@@ -199,6 +244,7 @@ export const projects: Project[] = [
   },
   {
     id: 11,
+    program: "inter-iit-15",
     title: "Synchronized Multi-Drone Swarm Execution: Drona Aviation (MP), Inter-IIT Tech Meet 15.0",
     summary: "This project was done as part of the problem statement provided by Drona Aviation at the Inter-IIT Tech Meet 15.0. The project involved development of a multi-drone swarm platform using Pluto drones that enables coordinated execution of predefined drone formations and synchronised movements.",
     status: "Completed",
@@ -210,6 +256,7 @@ export const projects: Project[] = [
   },
   {
     id: 12,
+    program: "inter-iit-15",
     title: "High-Precision Multi-Channel DAQ and Diagnostic System for Robotics: xTerra Robotics (LP), Inter-IIT Tech Meet 15.0",
     summary: "This project was done as part of the problem statement provided by xTerra Robotics at the Inter-IIT Tech Meet 15.0. The project involved development of a compact, cost-effective, high-precision Data Acquisition (DAQ) and diagnostic system for a robot.",
     status: "Completed",
@@ -217,7 +264,49 @@ export const projects: Project[] = [
     mentors: ["Rudra Khokhani", "Sambhav Jha", "Sohom Sarkar"],
     contributors: ["Bajrang", "Rithvik Uppali", "Sai Deepak", "Saswat Rao"],
     docsLink: "https://drive.google.com/file/d/1oTzuUyIIPMldqa0j93qGfIfQpgVUw7In/view?usp=sharing"
-  }
+  },
+  {
+    id: 13,
+    program: "winrar-2027",
+    title: "AeroScout",
+    status: "Upcoming",
+    projectDocLink: "https://drive.google.com/file/d/1VF2-muAkwOdYRc5_giuKEGOzD8waFIaC/view?usp=sharing",
+  },
+  {
+    id: 14,
+    program: "winrar-2027",
+    title: "Kestrel",
+    status: "Upcoming",
+    projectDocLink: "https://drive.google.com/file/d/1PkBOASCmuWkaxKx9ZsPIlRnK1pY2eE9a/view?usp=sharing",
+  },
+  {
+    id: 15,
+    program: "winrar-2027",
+    title: "TARS v2",
+    status: "Upcoming",
+    projectDocLink: "https://drive.google.com/file/d/18LZyXdULO1bIj9vuO-8vjhTZCBn4G5xi/view?usp=sharing",
+  },
+  {
+    id: 16,
+    program: "winrar-2027",
+    title: "Code To Chip",
+    status: "Upcoming",
+    projectDocLink: "https://drive.google.com/file/d/1trSc0UxmtExruyW8wTVkBxgLtVBDgfRP/view?usp=sharing",
+  },
+  {
+    id: 17,
+    program: "winrar-2027",
+    title: "ATLAS",
+    status: "Upcoming",
+    projectDocLink: "https://drive.google.com/file/d/1lgW6mxtHYY-hRlbn3cQurV2khVOOCcMf/view?usp=sharing",
+  },
+  {
+    id: 18,
+    program: "winrar-2027",
+    title: "Phantom Drive",
+    status: "Upcoming",
+    projectDocLink: "https://drive.google.com/file/d/1VF2-muAkwOdYRc5_giuKEGOzD8waFIaC/view?usp=drive_link",
+  },
 ];
 
 export const domainColors: Record<string, string> = {
