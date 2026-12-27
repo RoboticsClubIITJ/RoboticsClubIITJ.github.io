@@ -296,14 +296,14 @@ export const projects: Project[] = [
   {
     id: 17,
     program: "winrar-2027",
-    title: "ATLAS (Robotics Society × RAID",
+    title: "ATLAS (Robotics Society × RAID)",
     status: "Upcoming",
     projectDocLink: "https://drive.google.com/file/d/1lgW6mxtHYY-hRlbn3cQurV2khVOOCcMf/view?usp=sharing",
   },
   {
     id: 18,
     program: "winrar-2027",
-    title: "Phantom Drive (Robotics Society × DevlUp Labs",
+    title: "Phantom Drive (Robotics Society × DevlUp Labs)",
     status: "Upcoming",
     projectDocLink: "https://drive.google.com/file/d/1VF2-muAkwOdYRc5_giuKEGOzD8waFIaC/view?usp=drive_link",
   },
