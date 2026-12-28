@@ -270,6 +270,7 @@ export const projects: Project[] = [
     program: "winrar-2027",
     title: "AeroScout",
     status: "Upcoming",
+    mentors: ["Siddharth Lande", "Ojas Patil"],
     projectDocLink: "https://drive.google.com/file/d/1VF2-muAkwOdYRc5_giuKEGOzD8waFIaC/view?usp=sharing",
   },
   {
@@ -277,6 +278,7 @@ export const projects: Project[] = [
     program: "winrar-2027",
     title: "Kestrel",
     status: "Upcoming",
+    mentors: ["Daksh Malviya", "Mohammad Mudasir Baba", "Janhavi Pawar"],
     projectDocLink: "https://drive.google.com/file/d/1PkBOASCmuWkaxKx9ZsPIlRnK1pY2eE9a/view?usp=sharing",
   },
   {
@@ -284,6 +286,7 @@ export const projects: Project[] = [
     program: "winrar-2027",
     title: "TARS v2",
     status: "Upcoming",
+    mentors: ["Parth Bansal"],
     projectDocLink: "https://drive.google.com/file/d/18LZyXdULO1bIj9vuO-8vjhTZCBn4G5xi/view?usp=sharing",
   },
   {
@@ -291,6 +294,7 @@ export const projects: Project[] = [
     program: "winrar-2027",
     title: "Code To Chip",
     status: "Upcoming",
+    mentors: ["Pranav Kuppa", "Saswat Rao"],
     projectDocLink: "https://drive.google.com/file/d/1trSc0UxmtExruyW8wTVkBxgLtVBDgfRP/view?usp=sharing",
   },
   {
@@ -298,6 +302,7 @@ export const projects: Project[] = [
     program: "winrar-2027",
     title: "ATLAS (Robotics Society × RAID)",
     status: "Upcoming",
+    mentors: ["Akshat Sinha", "Harish Babu Balaji"],
     projectDocLink: "https://drive.google.com/file/d/1lgW6mxtHYY-hRlbn3cQurV2khVOOCcMf/view?usp=sharing",
   },
   {
@@ -305,6 +310,7 @@ export const projects: Project[] = [
     program: "winrar-2027",
     title: "Phantom Drive (Robotics Society × DevlUp Labs)",
     status: "Upcoming",
+    mentors: ["Pranav Kuppa", "Rithvik Uppali"],
     projectDocLink: "https://drive.google.com/file/d/1SE2DP8QFeYu-FWdgHQ3hahYhoNmXwl4a/view?usp=sharing",
   },
 ];

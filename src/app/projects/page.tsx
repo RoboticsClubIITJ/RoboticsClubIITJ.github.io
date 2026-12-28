@@ -215,6 +215,7 @@ export default function ProjectsPage() {
   const renderCard = (project: Project, i: number) => {
     if (project.status === 'Upcoming') {
       const upcomingDocUrl = (project.projectDocLink ?? project.docsLink)?.trim();
+      const mentors = (project.mentors ?? []).filter(m => m.trim());
       return (
         <motion.div
           key={project.id}
@@ -227,9 +228,18 @@ export default function ProjectsPage() {
               <div className="flex items-center gap-3 mb-4">
                 <StatusBadge status={project.status} />
               </div>
-              <h3 className="text-white font-bold text-lg leading-snug mb-6 group-hover:text-cyan-400 transition-colors duration-200">
+              <h3 className={`text-white font-bold text-lg leading-snug group-hover:text-cyan-400 transition-colors duration-200 ${mentors.length > 0 ? 'mb-4' : 'mb-6'}`}>
                 {project.title}
               </h3>
+              {mentors.length > 0 && (
+                <div className="flex items-start gap-2 pt-3.5 mb-6 border-t border-white/8">
+                  <UserCheck className="w-3.5 h-3.5 text-white/55 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-white/55">Mentors </span>
+                    <span className="text-xs text-white/75">{mentors.join(', ')}</span>
+                  </div>
+                </div>
+              )}
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               {upcomingDocUrl && (
